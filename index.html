@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raj Aryan — Software Engineer | Profile &amp; Contact</title>
+  <meta name="description" content="Explore Raj Aryan’s HTML5, CSS3 and JavaScript skills, send an email or download a contact card.">
+  <script>
+    // Resolve the palette before the first paint, even when file storage is blocked.
+    const themeKey = 'raj-profile-theme';
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let preference = null;
+    try {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === 'light' || saved === 'dark') preference = saved;
+    } catch { /* System preference remains available. */ }
+
+    function resolveTheme() {
+      return preference ?? (systemTheme.matches ? 'dark' : 'light');
+    }
+    document.documentElement.dataset.theme = resolveTheme();
+  </script>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --page: #f3f0e6;
+      --grid: #27251b09;
+      --paper: #fffdf5;
+      --ink: #20211d;
+      --muted: #5a5b52;
+      --line: #d7d6ca;
+      --lime: #c0fa55;
+      --charcoal: #20211d;
+      --button: var(--charcoal);
+      --label: #fffdf5;
+      --arrow: var(--lime);
+      --focus: #527900;
+      --ease: cubic-bezier(.2,.78,.18,1);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #161714;
+      --grid: #fffce808;
+      --paper: #242520;
+      --ink: #fffdf1;
+      --muted: #c3c4b7;
+      --line: #494b42;
+      --button: var(--lime);
+      --label: var(--charcoal);
+      --arrow: var(--charcoal);
+      --focus: var(--lime);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      padding: clamp(12px, 3svh, 24px) 16px clamp(18px, 4svh, 30px);
+      grid-template-columns: minmax(0, 450px);
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      background-color: var(--page);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center;
+      font: 1rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    main {
+      width: 100%;
+      padding: clamp(16px, 4.5vw, 22px) clamp(16px, 9vw - 13px, 32px) clamp(20px, 6vw, 30px);
+      background: var(--paper);
+      text-align: center;
+      border: 1.6px solid var(--ink);
+      border-radius: clamp(26px, 7.5vw, 36px);
+      box-shadow: 4px 5px 0 var(--ink), 0 22px 54px -24px #15160838;
+    }
+    [data-theme="dark"] main { box-shadow: 4px 5px 0 var(--lime) }
+    button, a { color: inherit; -webkit-tap-highlight-color: transparent }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      border-radius: 50px;
+      touch-action: manipulation;
+    }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+    .tools, .contact, ul, li, .availability { display: flex; align-items: center }
+    .tools { justify-content: space-between; gap: 8px }
+    .availability { font-size: .875rem; font-weight: 500; gap: 9px }
+    .availability::before {
+      content: "";
+      flex: none; width: 10px;
+      height: 10px;
+      background: var(--lime);
+      border: 1.5px solid var(--charcoal);
+      border-radius: 50%;
+    }
+    #theme, #copy { width: 44px; height: 44px; flex: none }
+    #theme { border: 1.4px solid }
+    .sun, .moon { transform-origin: 12px 12px }
+    .sun, [data-theme="dark"] .moon { opacity: 0; transform: rotate(-90deg) scale(.4) }
+    [data-theme="dark"] .sun { opacity: 1; transform: none }
+    .contact[hidden] { display: none }
+    .art {
+      width: min(100%, clamp(176px, 34svh, 278px));
+      display: block;
+      margin: 4px auto;
+      overflow: visible;
+    }
+    .jelly, .lettering, .spark { transform-origin: center; transform-box: fill-box }
+    .jelly { fill: var(--lime); stroke: var(--charcoal); stroke-width: 2.4 }
+    .lettering { fill: var(--charcoal) }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 1rem + 8vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -.049em;
+      padding-right: .06em;
+    }
+    #role { margin: 6px 0 0; color: var(--muted); font-size: clamp(1.0625rem, .875rem + 1vw, 1.1875rem); letter-spacing: -.035em }
+    ul {
+      padding: 0;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(5px, 1.6vw, 8px);
+      margin: clamp(16px, 3svh, 26px) 0;
+    }
+    li {
+      gap: clamp(3px, 2vw - 3.5px, 7px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: .55em clamp(5px, 5vw - 11px, 14px);
+      font-size: clamp(.75rem, .5rem + 1.25vw, .875rem);
+      max-width: 100%;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+    li svg { width: 1.2em; height: 1.3em }
+    li path:first-child, li rect { fill: currentColor }
+    li path:last-child, li text { fill: var(--paper) }
+    .contact {
+      border-top: 1px solid var(--line);
+      padding: clamp(8px, 1.5svh, 13px) 0;
+      gap: clamp(6px, 2vw, 11px);
+      color: var(--muted);
+    }
+    a {
+      display: grid;
+      align-items: center;
+      min-height: 44px;
+      min-width: 0;
+      font-size: clamp(.875rem, .625rem + 1.25vw, 1rem);
+      letter-spacing: -.02em;
+      text-underline-offset: .2em;
+    }
+    a:hover { text-decoration-thickness: 2px }
+    button svg, .contact > svg { flex: none }
+    #copy { margin-left: auto; margin-right: -9px }
+    #download {
+      background: var(--button);
+      color: var(--label);
+      min-height: 56px;
+      padding: 10px 12px;
+      font-size: clamp(.875rem, .625rem + 1.25vw, 1rem);
+      width: 100%;
+      font-weight: 600;
+      gap: 12px;
+      letter-spacing: -.018em;
+    }
+    #download svg { color: var(--arrow) }
+    #status { font-size: .875rem; color: var(--muted) }
+    #status:not(:empty) { margin-top: 1em }
+    @media (forced-colors: active) {
+      button { border: 1px solid ButtonText }
+      :focus-visible { outline-color: Highlight }
+      .art { forced-color-adjust: none }
+    }
+
+    /* Both panels are decorative. Keyboard navigation can skip the reveal. */
+    @media (prefers-reduced-motion: no-preference) {
+      body.intro::before, body.intro::after {
+        content: "";
+        position: fixed;
+        inset: 0 49.98% 0 0;
+        z-index: 2;
+        background: var(--charcoal);
+        border-right: 2px solid var(--lime);
+        animation: open .86s cubic-bezier(.72,0,.16,1) both;
+        --exit: -101%;
+      }
+      body.intro::after {
+        inset: 0 0 0 49.98%;
+        border: 0;
+        border-left: 2px solid var(--lime);
+        --exit: 101%;
+      }
+      body.intro :is(.tools, h1, #role, li, .contact, #download) {
+        animation: enter .55s var(--ease) backwards;
+        animation-delay: var(--delay);
+      }
+      .tools { --delay: .36s }
+      body.intro .art { animation: bounce .84s .39s backwards }
+      h1 { --delay: .65s }
+      #role { --delay: .74s }
+      li { --delay: .84s }
+      li:nth-child(2) { --delay: .9s }
+      li:nth-child(3) { --delay: .96s }
+      .contact { --delay: 1.04s }
+      #download { --delay: 1.19s }
+      button, button svg, li, .spark {
+        transition: transform .38s cubic-bezier(.22,1.65,.44,1), background-color .22s, color .22s, border-color .22s;
+      }
+      body, main, .contact, #role, #status, #download svg {
+        transition: color .24s, background-color .24s, border-color .24s, box-shadow .24s, transform .32s;
+      }
+      .sun, .moon { transition: opacity .22s, transform .42s var(--ease) }
+      li path, li text, li rect { transition: fill .24s }
+      .art:hover :is(.lettering, .jelly) { animation: wobble .65s ease-out }
+      .art:hover .spark { transform: scale(1.28) rotate(18deg) }
+      button:active { transform: scale(.95, .92) }
+      @media (hover: hover) {
+        li:hover { transform: translateY(-4px) rotate(-3deg) }
+        li:nth-child(2):hover { transform: translateY(-4px) rotate(3deg) }
+        #theme:hover svg { transform: rotate(-24deg) }
+        #download:hover svg { transform: translateY(3px) }
+        button:hover:not(:active) { transform: translateY(-2px) }
+      }
+    }
+    @media (hover: hover) {
+      li:hover, #theme:hover, #copy:hover, #download:hover {
+        background: var(--lime);
+        border-color: var(--charcoal);
+        color: var(--charcoal);
+        --paper: var(--lime);
+        --arrow: var(--charcoal);
+      }
+      [data-theme="dark"] #download:hover { background: #d5ff8c }
+    }
+    @keyframes open {
+      0%, 9% { transform: translateX(0) }
+      100% { transform: translateX(var(--exit)); visibility: hidden }
+    }
+    @keyframes enter {
+      /* Prevent clicks through the curtain or on controls awaiting their entrance. */
+      from { opacity: 0; transform: translateY(15px); pointer-events: none }
+      to { opacity: 1; transform: none; pointer-events: auto }
+    }
+    @keyframes bounce {
+      0% { opacity: 0; transform: translateY(16px) scale(.68,.48) rotate(-8deg) }
+      40% { opacity: 1; transform: scale(.94,1.1) rotate(3deg) }
+      62% { transform: scale(1.07,.94) rotate(-2deg) }
+      82% { transform: scale(.985,1.02) }
+      100% { transform: none }
+    }
+    @keyframes wobble {
+      25% { transform: scale(1.13,.87) rotate(-8deg) }
+      50% { transform: scale(.93,1.09) rotate(6deg) }
+      76% { transform: scale(1.035,.97) rotate(-2deg) }
+      100% { transform: none }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Skip entrance effects immediately when navigating by keyboard.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.body.classList.add('intro');
+      const finishIntro = () => document.body.classList.remove('intro');
+      document.addEventListener('focusin', finishIntro, { once: true });
+      setTimeout(finishIntro, 1800);
+    }
+  </script>
+  <main aria-labelledby="name">
+    <div class="tools">
+      <span class="availability">Available for work</span>
+      <button id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </div>
+    <svg class="art" viewBox="0 0 280 184" aria-hidden="true">
+      <path class="jelly" d="M91 36C96 3 135 0 154 19C185-3 215 19 212 49C248 57 252 99 222 114C235 148 202 171 177 159C160 189 119 183 110 159C78 177 45 151 57 120C23 107 31 60 64 58Q69 38 91 36Z"/>
+      <g class="lettering">
+        <g transform="translate(92 66) rotate(-7 50 28) skewX(-9)" fill-rule="evenodd">
+          <path d="M0 56V0H27Q50 0 50 19Q50 31 38 36L53 56H33L21 38H17V56ZM17 13V26H25Q33 26 33 19.5T25 13Z"/>
+          <path d="M47 56 67 0H89L110 56H91L88 46H67L64 56ZM71 33H84L77.5 12Z"/>
+        </g>
+      </g>
+      <g fill="currentColor">
+        <path class="spark" d="M40 18Q42 32 54 33Q42 35 40 49Q38 35 26 33Q38 32 40 18"/>
+        <path class="spark" d="M244 124Q246 142 261 144Q246 146 244 164Q242 146 227 144Q242 142 244 124"/>
+        <circle cx="23" cy="55" r="3"/><circle cx="261" cy="122" r="3"/>
+      </g>
+      <path d="M230 36l10-14m0 26 17-8M39 131l-16 6m25 5-8 13" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <h1 id="name"><span id="given">Raj</span> <span id="family">Aryan</span></h1>
+    <p id="role">Software Engineer</p>
+    <ul role="list" aria-label="Technical skills">
+      <li>
+        <svg viewBox="0 0 18 20" aria-hidden="true">
+          <path d="M0 0h18l-1.6 18L9 20l-7.4-2Z"/>
+          <path d="M3.5 4h11l-.2 2H6l.2 2H14l-.6 7L9 16.3 4.6 15l-.3-3.5h2.2l.1 1.8 2.4.7 2.4-.7.3-3.2H4Z"/>
+        </svg>
+        HTML5
+      </li>
+      <li>
+        <svg viewBox="0 0 18 20" aria-hidden="true">
+          <path d="M0 0h18l-1.6 18L9 20l-7.4-2Z"/>
+          <path d="M3.5 4h11l-1 11L9 16.3 4.6 15l-.3-3.5h2.2l.1 1.8 2.4.7 2.4-.7.3-3.2H4L3.8 8h8.1l.2-2H3.7Z"/>
+        </svg>
+        CSS3
+      </li>
+      <li>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <rect width="20" height="20" rx="2"/>
+          <text x="4" y="17" font-family="Arial" font-size="11" font-weight="bold">JS</text>
+        </svg>
+        JavaScript
+      </li>
+    </ul>
+    <div class="contact">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      <a id="email"></a>
+      <button id="copy" aria-label="Copy email address" title="Copy email address">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+      </button>
+    </div>
+    <button id="download">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+      Download Contact Card
+    </button>
+    <div id="status" role="status" aria-atomic="true"></div>
+  </main>
+  <script>
+    // Set to an empty string to omit the work email.
+    const email = 'rajaryan620666@gmail.com';
+    const address = document.getElementById('email');
+    address.closest('.contact').hidden = !email;
+    address.textContent = email;
+    address.href = 'mailto:' + encodeURIComponent(email).replace('%40', '@');
+
+    const theme = document.getElementById('theme');
+    const feedback = document.getElementById('status');
+
+    function announce(message) {
+      feedback.textContent = message;
+      feedback.scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderTheme() {
+      const mode = resolveTheme();
+      document.documentElement.dataset.theme = mode;
+      theme.setAttribute('aria-pressed', String(mode === 'dark'));
+      theme.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    renderTheme();
+    systemTheme.addEventListener('change', renderTheme);
+    theme.addEventListener('click', () => {
+      preference = resolveTheme() === 'dark' ? 'light' : 'dark';
+      renderTheme();
+      try {
+        localStorage.setItem(themeKey, preference);
+      } catch {
+        announce('Theme changed for this visit. Browser storage is unavailable.');
+      }
+    });
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        announce('Email copied');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        announce('Email selected. Use Copy to save it.');
+      }
+    });
+
+    function escapeText(value) {
+      return value.replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/[,;]/g, '\\$&');
+    }
+
+    // Fold at 75 UTF-8 bytes, counting the continuation space.
+    const encoder = new TextEncoder();
+    function foldLine(line) {
+      if (encoder.encode(line).length <= 75) return line;
+      let result = '';
+      let bytes = 0;
+      for (const character of line) {
+        const width = encoder.encode(character).length;
+        if (bytes + width > 75) {
+          result += '\r\n ';
+          bytes = 1;
+        }
+        result += character;
+        bytes += width;
+      }
+      return result;
+    }
+
+    function createVCard() {
+      const first = document.getElementById('given').textContent.trim();
+      const last = document.getElementById('family').textContent.trim();
+      const role = document.getElementById('role').textContent.trim();
+      const fullName = [first, last].filter(Boolean).join(' ');
+      if (!fullName) throw new Error('Missing contact name');
+      const fields = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:' + escapeText(last) + ';' + escapeText(first) + ';;;',
+        'FN:' + escapeText(fullName),
+        'TITLE:' + escapeText(role)
+      ];
+      if (email) fields.push('EMAIL;TYPE=WORK,INTERNET:' + escapeText(email));
+      fields.push('END:VCARD', '');
+      return {
+        filename: fullName.replace(/[\s\\/:*?"<>|]+/g, '-') + '.vcf',
+        content: fields.map(foldLine).join('\r\n')
+      };
+    }
+
+    document.getElementById('download').addEventListener('click', () => {
+      const link = document.createElement('a');
+      let url;
+      try {
+        if (!('download' in link)) throw new Error('Download unavailable');
+        const card = createVCard();
+        const blob = new Blob([card.content], { type: 'text/vcard;charset=utf-8' });
+        url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = card.filename;
+        link.hidden = true;
+        document.body.append(link);
+        link.click();
+        announce('Download requested for ' + card.filename + '. Check your browser’s downloads.');
+      } catch {
+        announce('Could not start the download. Please retry or use another browser.');
+      } finally {
+        link.remove();
+        // Allow time for the browser to read the Blob before releasing it.
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+    });
+  </script>
+</body>
+</html>
